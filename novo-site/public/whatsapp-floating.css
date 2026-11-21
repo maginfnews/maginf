@@ -1,0 +1,117 @@
+.maginf-whatsapp-floating {
+  --maginf-whatsapp-green: #20c863;
+  --maginf-whatsapp-green-dark: #128c4a;
+  position: fixed;
+  right: 112px;
+  bottom: 24px;
+  z-index: 2147482990;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  max-width: calc(100vw - 148px);
+  padding: 12px 17px 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: var(--maginf-whatsapp-green);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 0 0 3px rgba(32, 200, 99, 0.13);
+  font: 800 12px/1.1 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.maginf-whatsapp-floating[data-cookie-open="true"] {
+  display: none;
+}
+
+body:has(#maginf-cookie-banner:not([hidden])) .maginf-whatsapp-floating {
+  display: none;
+}
+
+body:has(#magi-assistant-root[data-guide-side="right"]) .maginf-whatsapp-floating {
+  right: 204px;
+}
+
+body:has(#magi-assistant-root:not([data-guide-side])) .maginf-whatsapp-floating {
+  right: 204px;
+}
+
+.maginf-whatsapp-floating:hover {
+  background: var(--maginf-whatsapp-green-dark);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(32, 200, 99, 0.18);
+  transform: translateY(-2px);
+}
+
+.maginf-whatsapp-floating:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.maginf-whatsapp-floating:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px rgba(32, 200, 99, 0.88), 0 12px 30px rgba(0, 0, 0, 0.34);
+}
+
+.maginf-whatsapp-floating__icon {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+
+.maginf-whatsapp-floating__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .maginf-whatsapp-floating {
+    right: 16px;
+    bottom: 106px;
+    min-height: 48px;
+    max-width: calc(100vw - 32px);
+    padding: 11px 16px 11px 13px;
+  }
+
+  .maginf-whatsapp-floating[data-cookie-open="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(#magi-assistant-root[data-guide-side="right"]) .maginf-whatsapp-floating {
+    right: 106px;
+  }
+
+  body:has(#magi-assistant-root:not([data-guide-side])) .maginf-whatsapp-floating {
+    right: 106px;
+  }
+
+  body:has(#magi-assistant-root:not([data-guide-side])) #magi-assistant-root .magi-launcher {
+    left: calc(100vw - 88px);
+  }
+
+  body:has(.magi-teaser[data-visible="true"]) .maginf-whatsapp-floating {
+    bottom: 66px;
+  }
+}
+
+@media (max-width: 420px) {
+  .maginf-whatsapp-floating {
+    right: 12px;
+    bottom: 108px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .maginf-whatsapp-floating[data-cookie-open="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maginf-whatsapp-floating {
+    transition: none;
+  }
+}
