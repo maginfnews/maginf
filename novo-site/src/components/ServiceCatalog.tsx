@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowRight, Settings, Network, Wifi, Monitor, Shield, Cloud } from 'lucide-react';
@@ -22,8 +22,24 @@ const iconMap: Record<Service['icon'], LucideIcon> = {
   cloud: Cloud,
 };
 
+function getFilterFromHash(): ServiceFilterId {
+  if (typeof window !== 'undefined' && (window.location.hash === '#seguranca' || window.location.hash === '#backup')) {
+    return 'seguranca';
+  }
+
+  return 'all';
+}
+
 export default function ServiceCatalog({ content }: ServiceCatalogProps) {
-  const [filter, setFilter] = useState<ServiceFilterId>('all');
+  const [filter, setFilter] = useState<ServiceFilterId>(getFilterFromHash);
+
+  useEffect(() => {
+    const syncFilterWithHash = () => setFilter(getFilterFromHash());
+    window.addEventListener('hashchange', syncFilterWithHash);
+    syncFilterWithHash();
+
+    return () => window.removeEventListener('hashchange', syncFilterWithHash);
+  }, []);
 
   const filteredServices =
     filter === 'all'
@@ -79,7 +95,10 @@ export default function ServiceCatalog({ content }: ServiceCatalogProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 shadow-sm md:grid-cols-2 lg:grid-cols-3">
+        <div className="relative">
+          <span id="seguranca" className="absolute -top-24" aria-hidden="true" />
+          <span id="backup" className="absolute -top-24" aria-hidden="true" />
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 shadow-sm md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service) => {
               const Icon = iconMap[service.icon];
@@ -120,6 +139,7 @@ export default function ServiceCatalog({ content }: ServiceCatalogProps) {
               );
             })}
           </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

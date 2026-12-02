@@ -2,7 +2,7 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '551146106363';
-  const MESSAGE = 'Olá! Gostaria de um orçamento de suporte de TI para minha empresa em Guarulhos.';
+  const MESSAGE = 'Olá! Gostaria de um orçamento de suporte de TI para minha empresa.';
   const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
 
   function syncCookieOffset(link) {
