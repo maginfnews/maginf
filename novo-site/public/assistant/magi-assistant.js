@@ -24,7 +24,7 @@
       quick: ['Quais serviços vocês oferecem?', 'Como reduzir problemas recorrentes de TI?', 'Como funciona o diagnóstico online?'],
       stops: {
         inicio: ['Eu acompanho você. Posso mostrar como a MAGINF organiza a operação de TI.', 'Conhecer serviços', '#servicos'],
-        'novembro-azul': ['Novembro Azul: informação confiável também faz parte do cuidado. Posso mostrar os canais oficiais do INCA.', 'Ver campanha', '#novembro-azul'],
+        natal: ['O Natal da MAGINF ajuda sua empresa a fechar o ano com menos improviso e mais clareza. Quer conhecer a experiência?', 'Ver Natal MAGINF', '#natal'],
         servicos: ['Aqui estão as frentes que reduzem interrupções e devolvem previsibilidade.', 'Ver soluções', '#solucoes'],
         solucoes: ['Nosso método começa pelo cenário real e evolui para uma rotina técnica contínua.', 'Ver setores', '#setores'],
         setores: ['Se sua empresa depende de disponibilidade, o diagnóstico ajuda a priorizar o próximo passo.', 'Ir ao diagnóstico', '#diagnostico'],
@@ -45,7 +45,7 @@
       quick: ['Which services do you provide?', 'How can we reduce recurring IT problems?', 'How does the online assessment work?'],
       stops: {
         inicio: ['I can guide you through how MAGINF structures reliable IT operations.', 'Explore services', '#servicos'],
-        'novembro-azul': ['Blue November is a reminder that reliable information is part of care. I can show the official INCA resources.', 'See campaign', '#novembro-azul'],
+        natal: ['MAGINF Christmas is about closing the year with less improvisation and more clarity. Would you like to see it?', 'See MAGINF Christmas', '#natal'],
         servicos: ['These capabilities reduce interruptions and improve operational predictability.', 'See solutions', '#solucoes'],
         solucoes: ['Our method starts with your real environment and evolves into continuous operations.', 'See sectors', '#setores'],
         setores: ['If your business depends on availability, the assessment helps prioritize the next step.', 'Go to assessment', '#diagnostico'],
@@ -117,7 +117,7 @@
         </footer>
       </section>
       <button type="button" class="magi-launcher" aria-label="${copy.open}" aria-expanded="false" data-direction="left">
-        <span class="magi-guide-character"><img class="magi-guide-image" src="/assistant/magi-guide.webp" width="447" height="900" alt=""></span>
+        <span class="magi-guide-character"><img class="magi-guide-image" src="/assistant/magi-guide-christmas.png" width="1536" height="2304" alt=""></span>
         <span class="magi-guide-shadow" aria-hidden="true"></span>
         <span class="magi-status-dot" aria-hidden="true"></span>
         <span class="magi-message-icon" aria-hidden="true">◉</span>
@@ -251,7 +251,7 @@
   function setupGuide() {
     window.clearTimeout(guideRetryTimer);
     guideObserver?.disconnect();
-    const ids = ['inicio', 'novembro-azul', 'servicos', 'solucoes', 'setores', 'diagnostico', 'contato'];
+    const ids = ['inicio', 'natal', 'servicos', 'solucoes', 'setores', 'diagnostico', 'contato'];
     const available = ids.map((id) => ({ element: document.getElementById(id), stop: stopDefinition(id) })).filter((item) => item.element);
     if (!available.length) {
       guideRetryTimer = window.setTimeout(setupGuide, 500);
