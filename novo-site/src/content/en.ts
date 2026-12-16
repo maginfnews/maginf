@@ -25,6 +25,7 @@ export const enContent: SiteContent = {
       { label: 'Sectors', href: '#setores' },
       { label: 'Assessment', href: '#diagnostico' },
       { label: 'Contact', href: '#contato' },
+      { label: 'Support Center', href: '/atendimento/' },
     ],
   },
   hero: {

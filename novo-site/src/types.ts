@@ -49,7 +49,7 @@ export interface BrandContent {
 
 export interface NavLink {
   label: string;
-  href: `#${string}`;
+  href: string;
 }
 
 export interface NavbarContent {

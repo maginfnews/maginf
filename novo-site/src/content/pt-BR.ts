@@ -25,6 +25,7 @@ export const ptBRContent: SiteContent = {
       { label: 'Setores', href: '#setores' },
       { label: 'Diagnóstico', href: '#diagnostico' },
       { label: 'Contato', href: '#contato' },
+      { label: 'Atendimento', href: '/atendimento/' },
     ],
   },
   hero: {

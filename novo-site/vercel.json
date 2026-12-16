@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite"
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/atendimento",
+      "destination": "/atendimento/",
+      "permanent": true
+    }
+  ]
 }

@@ -14,6 +14,7 @@ export default defineConfig({
         english: resolve(__dirname, 'en/index.html'),
         managedSupport: resolve(__dirname, 'servicos/suporte-gerenciado/index.html'),
         backupContinuity: resolve(__dirname, 'servicos/backup-e-seguranca/index.html'),
+        atendimento: resolve(__dirname, 'atendimento/index.html'),
       },
     },
   },
