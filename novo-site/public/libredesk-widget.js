@@ -31,11 +31,13 @@
 
     body:has(#maginf-cookie-banner:not([hidden])) > div:has(> button[aria-label="Abrir bate-papo"]) {
       bottom: 380px !important;
+      right: 210px !important;
     }
 
     @media (max-width: 760px) {
       body:has(#maginf-cookie-banner:not([hidden])) > div:has(> button[aria-label="Abrir bate-papo"]) {
         bottom: 400px !important;
+        right: 16px !important;
       }
     }
   `;
